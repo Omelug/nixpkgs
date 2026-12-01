@@ -99,9 +99,12 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dsystemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
     "-Dgtk_doc=true"
     "-Dpylint=disabled"
-    "-Dzshcomp=${placeholder "out"}/share/zsh/site-functions"
     "-Dtests=${lib.boolToString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)}"
-  ];
+  ]
+   ++ (if stdenv.buildPlatform.canExecute stdenv.hostPlatform
+    then [ "-Dzshcomp=${placeholder "out"}/share/zsh/site-functions" ]
+    else [ "-Dzshcomp=" "-Dmanpage=disabled" "-Dbashcomp=disabled" ]
+  );
 
   doCheck = true;
 
